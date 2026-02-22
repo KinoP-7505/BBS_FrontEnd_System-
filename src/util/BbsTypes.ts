@@ -9,3 +9,13 @@ export type BbsCommentItem = {
   updatedAt: string;
   deletedAt: string;
 }
+
+export type BbsProps = {
+  commentList: BbsCommentItem[];
+}
+
+
+
+export type BbsCommentProps = {
+  bbsComment: BbsCommentItem;
+}

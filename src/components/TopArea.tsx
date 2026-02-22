@@ -2,7 +2,7 @@ import { useState } from "react"
 
 export const TopArea: React.FC = () => {
   const containerStyle = {
-    width: 800,
+    width: 700,
     height: 60,
     backgroundColor: '#E1D9BC',
     whiteSpace: 'pre-wrap',

@@ -5,6 +5,7 @@ export const Bbs: React.FC = () => {
   const containerStyle = {
     display: 'flex',
     alignContent: 'flex-start',
+    flexDirection: 'column' as const, // 要素を縦に並べる
     flexWrap: 'wrap' as const,
     width: '100%',
     minHeight: '100vh',

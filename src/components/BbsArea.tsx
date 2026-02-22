@@ -1,44 +1,34 @@
+import { Box, Stack } from "@mui/material";
+import { BbsComment } from "./BbsComment";
+import type { BbsCommentItem } from "../util/BbsTypes";
 
 export const BbsArea: React.FC = () => {
-  const containerStyle = {
-    width: 800,
-    height: 500,
-    backgroundColor: '#F0F0DB',
-    whiteSpace: 'pre-wrap',
-    fontFamily: 'inherit'
-  }
 
   // テストデータ
   const list = testdata;
 
   return (
     <>
-      <div style={containerStyle}>
-        <table>
-          <thead>
-            <tr>
-              <th>id</th>
-              <th>投稿者名</th>
-              <th>コメント</th>
-              <th>作成日</th>
-            </tr>
-          </thead>
-          <tbody>
-            {
-              list.map((data) => {
-                return (
-                  <tr>
-                    <th>{data.commentId}</th>
-                    <th>{data.username}</th>
-                    <th>{data.comment}</th>
-                    <th>{data.createdAt}</th>
-                  </tr>
-                )
-              })
-            }
-          </tbody>
-        </table>
-      </div>
+      <Box sx={{
+        display: 'flex',
+        justifyContent: 'center',
+        // alignItems: 'center',
+        height: 300,
+        // border: '1px solid grey',
+
+        width: 700
+      }}>
+        <Stack spacing={1}>
+          {
+            list.map((data: BbsCommentItem) => {
+              return (
+                <BbsComment bbsComment={data} />
+              )
+            })
+          }
+
+        </Stack>
+      </Box>
     </>
   )
 }
