@@ -1,8 +1,13 @@
+export type BbsCommentResponse = {
+  bbsComentList: BbsCommentItem[];
+  commentCount: number;
+}
+
 
 // BbsComment型
 export type BbsCommentItem = {
-  commentId: number;
-  comment: string;
+  id: number;
+  content: string;
   userId: string;
   username: string;
   createdAt: string;

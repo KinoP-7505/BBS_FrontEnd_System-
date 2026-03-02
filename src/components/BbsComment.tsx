@@ -2,7 +2,7 @@ import { Box, Grid } from "@mui/material"
 import type { BbsCommentProps } from "../util/BbsTypes"
 
 export const BbsComment: React.FC<BbsCommentProps> = (
-  { bbsComment: { commentId, comment, username, createdAt, updatedAt } }
+  { bbsComment: { id, content, username, createdAt, updatedAt } }
 ) => {
 
   const atTime = () => {
@@ -19,7 +19,7 @@ export const BbsComment: React.FC<BbsCommentProps> = (
       <Box sx={{ width: 600, margin: 1, border: 1 }}>
         <Grid container >
           <Grid size={1} sx={{ padding: 1, bgcolor: '#e0ffff' }}>
-            {commentId}
+            {id}
           </Grid>
           <Grid size={6} sx={{ padding: 1, bgcolor: '#e0ffff' }} >
             {username}
@@ -28,8 +28,7 @@ export const BbsComment: React.FC<BbsCommentProps> = (
             {atTime()}
           </Grid>
           <Grid sx={{ padding: 1 }}>
-            {comment}
-            
+            {content}
           </Grid>
         </Grid>
       </Box >

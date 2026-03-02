@@ -1,11 +1,14 @@
 import { Box, Stack } from "@mui/material";
 import { BbsComment } from "./BbsComment";
 import type { BbsCommentItem } from "../util/BbsTypes";
+import { useAxiosStore } from "../util/ManageAxios";
 
 export const BbsArea: React.FC = () => {
 
+  const axiosStore = useAxiosStore();
+
   // テストデータ
-  const list = testdata;
+  const list = axiosStore.bbsCommentList;
 
   return (
     <>
@@ -21,6 +24,7 @@ export const BbsArea: React.FC = () => {
         <Stack spacing={1}>
           {
             list.map((data: BbsCommentItem) => {
+              // console.log(data);
               return (
                 <BbsComment bbsComment={data} />
               )
